@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      padding: 20px;
+      background: blue;
+    }
+
+    #cardContainer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      width: 220px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .delete-btn {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 12px;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .delete-btn:hover {
+      background: #d93636;
+    }
+
+    .create-btn {
+      background: linear-gradient(45deg, #4CAF50, #2E8B57);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-bottom: 15px;
+    }
+
+    .create-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    h4 {
+      margin: 0 0 10px;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="create-btn" onclick="createCard()">+ Create Card</button>
+
+  <div id="cardContainer"></div>
+
+  <script>
+    let cardCount = 0;
+
+    function createCard() {
+      cardCount++;
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <button class="delete-btn" onclick="deleteCard(this)">✖</button>
+        <h4>Card ${cardCount}</h4>
+        <p>This is a dynamically created card with style.</p>
+      `;
+      document.getElementById("cardContainer").appendChild(card);
+    }
+
+    function deleteCard(button) {
+      button.parentElement.remove();
+    }
+  </script>
+
+</body>
+</html>
